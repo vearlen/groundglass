@@ -1,0 +1,38 @@
+slug: street-2025
+folder: street-2025
+title: Street 2025
+description: |
+  Photographs made while walking the same six streets every week for a year.
+
+  Shot on a compact camera, printed small.
+published: true
+view: grid
+cover: c0e17b9d6a44
+photos:
+  - id: c0e17b9d6a44
+    file: street-2025/DSC_0101.jpg
+    width: 3000
+    height: 2000
+    title: Corner shop
+    caption: Opening hours painted on the glass.
+    alt: A corner shop window with hand-painted opening hours
+    hidden: false
+    keywords: []
+  - id: 5d3b9e82f1a7
+    file: street-2025/DSC_0102.jpg
+    width: 3000
+    height: 2000
+    title: ""
+    caption: ""
+    alt: Two cyclists waiting at a red light
+    hidden: false
+    keywords: []
+  - id: 91ac2e60d7b3
+    file: street-2025/DSC_0103.jpg
+    width: 2000
+    height: 3000
+    title: ""
+    caption: ""
+    alt: A tram stop in the rain
+    hidden: false
+    keywords: []

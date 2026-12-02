@@ -1,0 +1,27 @@
+# Home gallery (not in the menu). Shown as a slideshow on desktop.
+slug: harbour
+folder: harbour                    # directory under originals_dir; fixed at creation
+title: Harbour
+description: null                  # markdown, optional
+published: true
+view: slideshow                    # slideshow | grid
+cover: 3f9a1c7e5b20                # optional; default is the first photo
+photos:
+  - id: 3f9a1c7e5b20
+    file: harbour/IMG_0001.jpg
+    width: 4000
+    height: 2667
+    title: Morning ferry
+    caption: ""
+    alt: A ferry leaving a misty harbour at sunrise
+    hidden: false
+    keywords: []
+  - id: a82d44f01c9e
+    file: harbour/IMG_0002.jpg
+    width: 2667
+    height: 4000
+    title: ""
+    caption: ""
+    alt: ""                        # empty alt text produces a warning
+    hidden: false
+    keywords: []

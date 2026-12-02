@@ -1,0 +1,47 @@
+# Site configuration. Contract: docs/contracts/rules.md
+schema_version: 1
+
+title: Jane Doe Photography
+tagline: Street and documentary photography      # optional; default meta description
+copyright: "© Jane Doe. Ask before use."         # footer, left side
+favicon: assets/favicon.png                      # optional
+logo: null                                       # optional; replaces the title text in the sidebar
+home_gallery: harbour                            # required; must be a published gallery
+
+# The only place that defines menu order.
+menu:
+  - {type: gallery, slug: street-2025}
+  - {type: page, page: about}
+  - {type: page, page: links}
+  - {type: page, page: contact}
+  - {type: link, label: Print shop, url: "https://example.org/shop"}
+
+theme:
+  name: default
+  font: roboto                                   # roboto | inter | source-sans-3 | lora | eb-garamond
+  colors:
+    background: "#474747"
+    text: "#f5f5f5"
+    accent: "#ffffff"
+
+slideshow:
+  autoplay_seconds: 4
+
+footer:
+  show_credit: true                              # "Made with groundglass"
+
+publish:
+  strict: false                                  # true: missing alt text blocks publishing
+
+originals_dir: ./originals
+
+image:
+  sizes: [400, 800, 1600, 2500]                  # longest edge in px; never upscaled
+  quality: 82
+  max_edge: 2500
+
+deploy:
+  repo: git@github.com:janedoe/portfolio.git
+  branch: gh-pages
+  base_url: /portfolio/                          # "/" with a custom domain
+  cname: null

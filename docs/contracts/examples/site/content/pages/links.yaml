@@ -1,0 +1,6 @@
+title: Links
+intro: Where else to find the work.   # optional
+items:
+  - {label: Instagram, url: "https://instagram.com/janedoe", network: instagram, in_sidebar: true}
+  - {label: Flickr, url: "https://flickr.com/photos/janedoe", network: flickr, in_sidebar: true}
+  - {label: Newsletter, url: "https://example.org/newsletter", in_sidebar: false}

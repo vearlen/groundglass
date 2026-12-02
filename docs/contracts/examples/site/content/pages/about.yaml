@@ -1,0 +1,7 @@
+title: About
+body: |
+  Jane Doe is a photographer based in a fictional city.
+
+  She works mostly on small, long-running projects.
+image: assets/about.jpg            # optional; processed like a photo
+image_alt: Portrait of Jane Doe
