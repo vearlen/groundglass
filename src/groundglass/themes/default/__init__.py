@@ -1,0 +1,1 @@
+"""Default public-site theme."""

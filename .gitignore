@@ -1,2 +1,24 @@
-# List here the files and directories you want to ignore, one per line
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Project output
+dist/
+originals/
+.cache/
+
+# Source material that must not be committed
+manual/
+docs/spec/source/
+
+# Editors
+.DS_Store
+.idea/
+.vscode/
+
+# Visual reference assets
 docs/design/
