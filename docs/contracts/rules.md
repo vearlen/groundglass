@@ -10,7 +10,7 @@ E = validation ERROR (blocks build/publish). W = WARNING (publish allowed; block
 | any YAML | unknown keys are rejected | E |
 | `slug` (gallery) | `^[a-z0-9]+(-[a-z0-9]+)*$`, 1-64 chars, unique across galleries | E |
 | `slug` reserved words | `about`, `links`, `contact`, `img`, `assets`, `admin`, `api`, `static`, `preview` are not allowed | E |
-| slug generation | from the title with transliteration (e.g. "Серия 1" becomes `seriya-1`); on collision append `-2`, `-3` | n/a |
+| slug generation | from the title; accented Latin letters become plain ASCII (e.g. "Zürich Café" becomes `zurich-cafe`); other scripts are not supported and fall back to whatever the library produces or `untitled`; lowercase, hyphen-separated, cut at a word boundary to 64 characters; an empty result becomes `untitled`; on collision or reserved word append `-2`, `-3` (the counter stays within 64 characters) | n/a |
 | `title` (site, gallery) | non-empty string | E |
 | `home_gallery` | must reference an existing, published gallery | E |
 | `menu` entries | each gallery slug at most once; each page type at most once; referenced gallery/page must exist | E |
@@ -24,6 +24,7 @@ E = validation ERROR (blocks build/publish). W = WARNING (publish allowed; block
 | `image.max_edge` | integer 800-4000 (default 2500) | E |
 | `image.quality` | integer 60-95 (default 82) | E |
 | `deploy.base_url` | starts and ends with `/` | E |
+| `deploy.repo`, `deploy.cname` | optional (null) for every command except `publish`, which needs `repo` | n/a |
 | `favicon` | path under `assets/`; png, ico, or svg | E |
 | `logo` | path under `assets/`; png, svg, or jpg | E |
 | gallery `view` | `slideshow` or `grid` | E |

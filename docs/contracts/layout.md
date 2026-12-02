@@ -77,6 +77,7 @@ All links are base-URL aware (`deploy.base_url`), so the site works at `user.git
 
 ## YAML handling
 
-- UTF-8, LF line endings, two-space indentation.
-- Written with ruamel.yaml so comments and key order survive.
+- UTF-8, LF line endings, two-space indentation. Sequence items are indented two spaces under their parent key (`  - item`), matching the examples.
+- `null` is written as `null` (not as an empty value). Accented letters and typographic quotes are written as is, not escaped.
+- Written with ruamel.yaml so comments, key order, quoting, and flow-style maps survive. Loading a file and saving it without changes must leave it byte-identical.
 - Writes are atomic (temp file in the same directory, then rename) and guarded by an mtime check: if the file changed on disk after it was read, reload instead of overwriting.

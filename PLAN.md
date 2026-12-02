@@ -59,7 +59,7 @@ Non-goals (do not build)
 | Generator | Own small static generator in Python using Jinja2 |
 | Markdown | markdown-it-py with raw HTML disabled |
 | Data | YAML via ruamel.yaml; validation via pydantic v2 |
-| Slugs | python-slugify (transliterates Cyrillic and other scripts) |
+| Slugs | python-slugify (turns accented Latin letters into plain ASCII for URLs) |
 | Delete | send2trash (move to system trash instead of unlinking) |
 | CLI | Typer |
 | Quality | pytest, httpx (API tests), ruff. Optional Playwright smoke test for the public site. |
@@ -194,7 +194,7 @@ Layout (desktop)
 Global
 - Fixed left sidebar (about 270 px): site title (two-line wrap allowed) or logo, vertical text menu, then the social icon row. Title links to home.
 - Dark gray background (about #474747), light text. Active menu item is white and slightly bolder; inactive items are light gray. External links show a small arrow.
-- Sans-serif font (the reference looks like Roboto). Default: Roboto, self-hosted. No third-party font or script requests.
+- Sans-serif font (the reference looks like Roboto). Default: Roboto, self-hosted as Latin and Latin-extended subsets only (no Cyrillic), which keeps font files small. No third-party font or script requests.
 - Footer: left = `copyright`; right = "Made with groundglass" link, can be disabled in settings. No cookie banner (no tracking).
 
 Gallery page, slideshow view
@@ -305,7 +305,7 @@ Phase 0 - Contracts and scaffold
 
 Phase 1 - Data and storage
 - Pydantic models (section 5), YAML read/write (atomic, mtime guard), slug transliteration, `groundglass init`, `groundglass check`, demo-site fixtures.
-- Accept: init creates a valid project; invalid YAML and unknown keys give clear errors; Cyrillic title "Серия" yields a valid ASCII slug; concurrent-change guard tested; round-trip keeps YAML formatting and comments.
+- Accept: init creates a valid project; invalid YAML and unknown keys give clear errors; an accented title such as "Zürich Café" yields the valid ASCII slug `zurich-cafe`; concurrent-change guard tested; round-trip keeps YAML formatting and comments.
 
 Phase 2 - Image pipeline
 - Accept: JPEG-only validation by content; orientation applied; sRGB conversion; no upscaling; sizes as specified; cache skips unchanged photos; no GPS or EXIF in outputs (test); originals absent from `dist/`.
@@ -341,7 +341,7 @@ Still assumed (change if wrong)
 2. Auto-save instead of Save/Cancel.
 3. Missing alt text warns, but does not block publishing.
 4. Home gallery shows no title on desktop; description panel only if non-empty.
-5. English-only UI and one language per site; non-Latin titles are transliterated for URLs.
+5. English only (CMS and public site). Accented Latin letters (ä, ö, ü, é, ß and similar) are supported in titles and text. Cyrillic and other scripts are not a requirement: fonts are shipped as Latin subsets only, and slugs for other scripts are not guaranteed to be meaningful (they fall back to `untitled`-style names).
 6. Mobile details not visible in the screenshots: header not sticky; photo captions shown under photos; about 20 px gaps; breakpoint about 800 px.
 
 ## 14. Rules for Copilot (also place in `.github/copilot-instructions.md`)
