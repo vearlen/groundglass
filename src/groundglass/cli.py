@@ -101,8 +101,7 @@ def import_photos(
 ) -> None:
     """Import JPEG files into a gallery."""
     typer.echo(
-        "groundglass import is not implemented yet "
-        f"(gallery {gallery_slug}, directory {directory})"
+        f"groundglass import is not implemented yet (gallery {gallery_slug}, directory {directory})"
     )
 
 
